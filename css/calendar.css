@@ -1,0 +1,134 @@
+/* Wa9ti — vues calendrier : mois, semaine, jour, agenda */
+.calendar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ---------- Vue Mois ---------- */
+.month-weekdays, .month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.month-weekdays div {
+  padding: 0.55rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: capitalize;
+  border-bottom: 1px solid var(--border);
+}
+.month-cell {
+  min-height: 112px;
+  padding: 0.35rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  overflow: hidden;
+}
+.month-cell:nth-child(7n) { border-right: 0; }
+.month-cell:hover { background: var(--surface-2); }
+.month-cell.outside { opacity: 0.45; }
+.month-cell.today { background: var(--today); }
+.month-day-number {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.month-cell.today .month-day-number { background: var(--accent); color: #fff; }
+
+.event-chip {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-left: 4px solid var(--chip-color, var(--accent));
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 0.15rem 0.4rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.event-chip:hover { filter: brightness(0.96); }
+.more-events { font-size: 0.75rem; color: var(--muted); padding-left: 0.4rem; }
+
+/* ---------- Vues Semaine / Jour ---------- */
+.time-scroll { overflow-y: auto; max-height: calc(100vh - 150px); }
+.time-header, .allday-row, .time-grid { display: grid; }
+.time-header { border-bottom: 1px solid var(--border); }
+.time-header .corner, .allday-row .corner { border-right: 1px solid var(--border); }
+.time-day-head { padding: 0.5rem; text-align: center; border-right: 1px solid var(--border); }
+.time-day-head:last-child { border-right: 0; }
+.time-day-head .dow { display: block; font-size: 0.78rem; color: var(--muted); text-transform: capitalize; }
+.time-day-head .dom { font-size: 1.15rem; font-weight: 800; }
+.time-day-head.today { background: var(--today); }
+
+.allday-row { border-bottom: 1px solid var(--border); min-height: 30px; }
+.allday-cell { padding: 0.25rem; border-right: 1px solid var(--border); }
+.allday-cell:last-child { border-right: 0; }
+.allday-label { font-size: 0.7rem; color: var(--muted); padding: 0.35rem; text-align: right; }
+
+.time-axis { position: relative; border-right: 1px solid var(--border); }
+.time-axis span {
+  position: absolute;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.time-column { position: relative; border-right: 1px solid var(--border); cursor: pointer; }
+.time-column:last-child { border-right: 0; }
+.time-column.today { background: color-mix(in srgb, var(--today) 55%, transparent); }
+.hour-line { position: absolute; left: 0; right: 0; border-top: 1px solid var(--border); opacity: 0.6; pointer-events: none; }
+
+.time-event {
+  position: absolute;
+  border: 0;
+  border-left: 4px solid var(--chip-color, var(--accent));
+  background: var(--accent-soft);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.25rem 0.45rem;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+.time-event strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.time-event span { color: var(--muted); font-size: 0.74rem; }
+.now-line { position: absolute; left: 0; right: 0; border-top: 2px solid var(--danger); pointer-events: none; z-index: 2; }
+
+/* ---------- Vue Agenda ---------- */
+.agenda { padding: 0.5rem 0; }
+.agenda-day { padding: 0.7rem 1.1rem; border-bottom: 1px solid var(--border); }
+.agenda-day:last-child { border-bottom: 0; }
+.agenda-day h4 { margin: 0 0 0.5rem; text-transform: capitalize; }
+.agenda-day.today h4 { color: var(--accent); }
+.agenda-event {
+  display: flex;
+  gap: 0.8rem;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-left: 4px solid var(--chip-color, var(--accent));
+  padding: 0.45rem 0.7rem;
+  margin-bottom: 0.35rem;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+}
+.agenda-event:hover { background: var(--surface-2); }
+.agenda-event .when { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.88rem; }
+.agenda-event .what strong { display: block; }
+.agenda-event .what span { color: var(--muted); font-size: 0.85rem; }
+.agenda-empty { padding: 2rem 1rem; text-align: center; color: var(--muted); }
