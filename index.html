@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wa9ti — calendrier personnel libre, simple et 100 % local. Aucune donnée ne quitte votre navigateur.">
+  <title>Wa9ti — Calendrier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">W</span>
+      <div>
+        <h1>Wa9ti</h1>
+        <p>Mon calendrier, mes données, chez moi.</p>
+      </div>
+    </div>
+
+    <div class="topbar-nav" role="group" aria-label="Navigation dans le calendrier">
+      <button id="btn-prev" class="btn btn-ghost" type="button" aria-label="Période précédente">‹</button>
+      <button id="btn-today" class="btn btn-ghost" type="button">Aujourd'hui</button>
+      <button id="btn-next" class="btn btn-ghost" type="button" aria-label="Période suivante">›</button>
+      <h2 id="period-title" class="period-title"></h2>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="view-switcher" role="tablist" aria-label="Choisir une vue">
+        <button type="button" role="tab" data-view="month">Mois</button>
+        <button type="button" role="tab" data-view="week">Semaine</button>
+        <button type="button" role="tab" data-view="day">Jour</button>
+        <button type="button" role="tab" data-view="agenda">Agenda</button>
+      </div>
+      <button id="btn-theme" class="btn btn-ghost" type="button" aria-label="Basculer le thème clair / sombre">🌙</button>
+      <button id="btn-help" class="btn btn-ghost" type="button" aria-label="Afficher les raccourcis clavier">?</button>
+      <button id="btn-new" class="btn btn-primary" type="button">+ Nouvel événement</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <section class="panel" aria-labelledby="search-title">
+        <h3 id="search-title">Recherche &amp; filtre</h3>
+        <label class="field">
+          <span>Rechercher</span>
+          <input id="search-input" type="search" placeholder="Titre, lieu, description…  ( / )" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Catégorie</span>
+          <select id="category-filter">
+            <option value="all">Toutes les catégories</option>
+          </select>
+        </label>
+        <p id="filter-summary" class="muted small"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="categories-title">
+        <h3 id="categories-title">Catégories</h3>
+        <ul id="category-list" class="category-list"></ul>
+        <form id="category-form" class="category-form">
+          <input id="category-name" type="text" placeholder="Nouvelle catégorie" maxlength="40" required>
+          <input id="category-color" type="color" value="#0ea5e9" aria-label="Couleur de la catégorie">
+          <button class="btn btn-secondary" type="submit">Ajouter</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="stats-title">
+        <h3 id="stats-title">Statistiques</h3>
+        <div id="stats" class="stats"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="data-title">
+        <h3 id="data-title">Mes données</h3>
+        <p class="muted small">Tout est stocké localement dans votre navigateur (localStorage). Rien n'est envoyé sur un serveur.</p>
+        <div class="button-stack">
+          <button id="btn-export-json" class="btn btn-secondary" type="button">Exporter en JSON</button>
+          <button id="btn-export-ics" class="btn btn-secondary" type="button">Exporter en .ics (iCalendar)</button>
+          <button id="btn-import" class="btn btn-secondary" type="button">Importer un fichier JSON…</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+          <button id="btn-reminders" class="btn btn-secondary" type="button">Activer les rappels</button>
+          <button id="btn-demo" class="btn btn-ghost" type="button">Charger des événements de démonstration fictifs</button>
+          <button id="btn-clear" class="btn btn-danger-ghost" type="button">Tout effacer</button>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <div id="empty-state" class="empty-state" hidden>
+        <h3>Votre calendrier est vide</h3>
+        <p>Créez votre premier événement, importez un fichier JSON, ou chargez la démonstration fictive pour découvrir l'interface.</p>
+        <div>
+          <button id="btn-empty-new" class="btn btn-primary" type="button">+ Créer un événement</button>
+          <button id="btn-empty-demo" class="btn btn-secondary" type="button">Voir la démonstration fictive</button>
+        </div>
+      </div>
+      <section id="calendar" class="calendar" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Éditeur d'événement -->
+  <div id="editor-overlay" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="modal-header">
+        <h3 id="editor-title">Nouvel événement</h3>
+        <button id="editor-close" class="btn btn-ghost" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <form id="editor-form" novalidate>
+        <input id="field-id" type="hidden">
+        <label class="field">
+          <span>Titre *</span>
+          <input id="field-title" type="text" maxlength="120" required placeholder="Ex. : Rendez-vous, cours, entraînement…">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Date *</span>
+            <input id="field-date" type="date" required>
+          </label>
+          <label class="field checkbox-field">
+            <input id="field-allday" type="checkbox">
+            <span>Toute la journée</span>
+          </label>
+        </div>
+        <div class="field-row" id="time-row">
+          <label class="field">
+            <span>Début</span>
+            <input id="field-start" type="time" value="09:00">
+          </label>
+          <label class="field">
+            <span>Fin</span>
+            <input id="field-end" type="time" value="10:00">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Catégorie</span>
+            <select id="field-category"></select>
+          </label>
+          <label class="field">
+            <span>Rappel</span>
+            <select id="field-reminder">
+              <option value="">Aucun</option>
+              <option value="0">À l'heure de début</option>
+              <option value="5">5 minutes avant</option>
+              <option value="15">15 minutes avant</option>
+              <option value="30">30 minutes avant</option>
+              <option value="60">1 heure avant</option>
+              <option value="1440">1 jour avant</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Lieu</span>
+          <input id="field-location" type="text" maxlength="120" placeholder="Optionnel">
+        </label>
+        <label class="field">
+          <span>Description</span>
+          <textarea id="field-description" rows="3" maxlength="2000" placeholder="Optionnel"></textarea>
+        </label>
+        <p id="editor-error" class="form-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button id="editor-delete" class="btn btn-danger" type="button" hidden>Supprimer</button>
+          <span class="spacer"></span>
+          <button id="editor-cancel" class="btn btn-ghost" type="button">Annuler</button>
+          <button class="btn btn-primary" type="submit">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Aide raccourcis -->
+  <div id="help-overlay" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal-header">
+        <h3 id="help-title">Raccourcis clavier</h3>
+        <button id="help-close" class="btn btn-ghost" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <table class="shortcuts-table">
+        <tbody>
+          <tr><td><kbd>N</kbd></td><td>Nouvel événement</td></tr>
+          <tr><td><kbd>T</kbd></td><td>Revenir à aujourd'hui</td></tr>
+          <tr><td><kbd>M</kbd> / <kbd>S</kbd> / <kbd>J</kbd> / <kbd>A</kbd></td><td>Vues Mois / Semaine / Jour / Agenda</td></tr>
+          <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Période précédente / suivante</td></tr>
+          <tr><td><kbd>/</kbd></td><td>Aller à la recherche</td></tr>
+          <tr><td><kbd>Échap</kbd></td><td>Fermer la fenêtre ouverte</td></tr>
+          <tr><td><kbd>?</kbd></td><td>Afficher cette aide</td></tr>
+        </tbody>
+      </table>
+      <p class="muted small">Astuce : cliquez sur un jour (vue Mois) ou sur un créneau horaire (vues Semaine / Jour) pour créer un événement à cet endroit. Cliquez sur un événement pour le modifier.</p>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
