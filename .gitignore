@@ -1,0 +1,24 @@
+# Système d'exploitation
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (si un contributeur ajoute des outils)
+node_modules/
+npm-debug.log*
+
+# Exports personnels de calendrier — ne jamais versionner ses données
+*.ics
+wa9ti-*.json
+exports/
+
+# Divers
+*.log
+.env
+.env.*
