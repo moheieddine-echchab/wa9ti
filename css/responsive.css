@@ -1,0 +1,20 @@
+/* Wa9ti — adaptation aux petits écrans */
+@media (max-width: 1020px) {
+  .app-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; order: 2; }
+  .main { order: 1; }
+  .topbar-nav { margin-inline: 0; order: 3; width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .app-layout { padding: 0.6rem; }
+  .topbar { padding: 0.6rem; }
+  .brand p { display: none; }
+  .period-title { font-size: 1rem; }
+  .month-cell { min-height: 76px; padding: 0.2rem; }
+  .event-chip { font-size: 0.68rem; }
+  .field-row { grid-template-columns: 1fr; }
+  .checkbox-field { padding-top: 0; }
+  .view-switcher button { padding: 0.35rem 0.55rem; }
+  .agenda-event { flex-direction: column; gap: 0.15rem; }
+}
