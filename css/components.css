@@ -1,0 +1,93 @@
+/* Wa9ti — boutons, formulaires, modales, catégories, statistiques, toasts */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface-2); border-color: var(--border); }
+.btn-secondary:hover { filter: brightness(0.97); }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger-ghost { color: var(--danger); }
+.btn-danger-ghost:hover { background: var(--danger-soft); }
+.button-stack { display: flex; flex-direction: column; gap: 0.45rem; }
+.button-stack .btn { text-align: left; }
+
+.field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.7rem; font-size: 0.9rem; font-weight: 600; }
+.field input, .field select, .field textarea {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+  background: var(--surface);
+  font-weight: 400;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.checkbox-field { flex-direction: row; align-items: center; padding-top: 1.6rem; }
+.form-error { color: var(--danger); font-weight: 600; }
+
+.category-list { list-style: none; margin: 0 0 0.8rem; padding: 0; }
+.category-list li { display: flex; align-items: center; gap: 0.55rem; padding: 0.3rem 0; }
+.category-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.category-count { margin-left: auto; color: var(--muted); font-size: 0.85rem; }
+.category-delete {
+  border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0.1rem 0.3rem;
+}
+.category-delete:hover { color: var(--danger); }
+.category-form { display: flex; gap: 0.45rem; }
+.category-form input[type="text"] {
+  flex: 1; min-width: 0;
+  border: 1px solid var(--border); border-radius: 10px; padding: 0.45rem 0.6rem; background: var(--surface);
+}
+.category-form input[type="color"] {
+  width: 42px; height: 38px; padding: 2px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer;
+}
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.8rem; }
+.stat-card { background: var(--surface-2); border-radius: 10px; padding: 0.6rem 0.7rem; }
+.stat-card strong { display: block; font-size: 1.35rem; line-height: 1.15; }
+.stat-card span { color: var(--muted); font-size: 0.78rem; }
+.stat-bar-row { display: grid; grid-template-columns: 90px 1fr 28px; gap: 0.5rem; align-items: center; font-size: 0.82rem; margin-bottom: 0.35rem; }
+.stat-bar { height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.stat-bar i { display: block; height: 100%; border-radius: 999px; }
+.next-event { font-size: 0.88rem; }
+.next-event strong { text-transform: capitalize; }
+
+.overlay {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+  background: rgba(10, 12, 25, 0.55);
+  padding: 1rem;
+}
+.overlay[hidden] { display: none; }
+.modal {
+  width: min(560px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 1.2rem;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.modal-actions { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+.shortcuts-table { border-collapse: collapse; width: 100%; }
+.shortcuts-table td { padding: 0.45rem 0.3rem; border-bottom: 1px solid var(--border); }
+
+.toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: flex; flex-direction: column; gap: 0.5rem; }
+.toast {
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow);
+  max-width: 360px;
+  animation: toast-in 0.2s ease-out;
+}
+.toast strong { display: block; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
